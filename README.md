@@ -105,3 +105,6 @@ Run `npm test` for all validation and view/export tests. Run `npm run build` for
 
 Phase 2 verification: all 153 automated unit tests passed, typechecking and production build passed, and npm audit reported 0 vulnerabilities. In headless Chromium the production build was checked at viewport widths 320, 375, 390, 768, 1024, 1100, 1280, 1440 and 1920px, including a 10,000-line batch (programmatically populated), pagination, filters, search, CSV download, clear, duplicate handling, and stale input. This is browser emulation, not testing on physical mobile devices.
 
+## Live demo
+
+[Open CIN & LLPIN Checker](https://cin-llpin-checker-rust.vercel.app/)
