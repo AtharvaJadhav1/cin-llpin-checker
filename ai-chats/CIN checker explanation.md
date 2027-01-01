@@ -2302,3 +2302,247 @@ If extensions still fail, request your official ChatGPT data export through **Se
 We can then explore converting the original conversation records to Markdown without rewriting them, subject to FileSure accepting that export method.
 
 **Don't upload your entire ChatGPT data archive to GitHub**, since it contains unrelated private conversations.
+
+## You
+
+the file is updated on github, now what are the things remaining from checklist
+
+![image(20270101-065100).webp](files/image(20270101-065100).webp)
+
+### Thinking
+
+**Explaining CIN and LLPIN Checker Functionality**
+
+### Worked for 11s
+
+*Worked for 11s*
+
+## ChatGPT
+
+Great, Atharva! I verified the Markdown file directly on GitHub. It contains **2,305 lines**, including the original assignment, research, implementation, testing and deployment conversations.
+
+## Updated checklist
+
+<card gap={2}>
+  <title>Completed</title>
+  {#each ["Research and validation logic","Responsive UI","153 automated tests passed","Production build and security audit","GitHub repository","Vercel deployment","README documentation","AI chat Markdown uploaded and checked"] as item}
+    <row align="center">
+      <icon name="check-circle-filled" color="success" size="lg"/>
+      <text>{item}</text>
+    </row>
+  {/each}
+</card>
+
+{@body const tasks=["Confirm all project-related AI chats and share links are included","Record the 5-minute demonstration video with camera on","Upload video and verify its viewing permissions","Collect all submission links","Submit the project on FileSure","Verify submission confirmation"]}
+{@body const [checked,setChecked]=DIL.useState({})}
+<card gap={3}>
+  <row>
+    <title>Remaining</title>
+    <spacer/>
+    <caption>{Object.values(checked).filter(Boolean).length}/6</caption>
+  </row>
+  {#each tasks as task,i}
+    <checkbox checked={!!checked[i]} onChange={v=>setChecked(old=>({...old,[i]:v}))} lineThrough={!!checked[i]}>{task}</checkbox>
+  {/each}
+</card>
+
+## Submission links
+
+- [Live website](https://cin-llpin-checker-rust.vercel.app/)
+- [GitHub repository](https://github.com/AtharvaJadhav1/cin-llpin-checker)
+- [AI chat Markdown](https://github.com/AtharvaJadhav1/cin-llpin-checker/tree/main/ai-chats)
+- ChatGPT share link(s).
+- Demonstration video link.
+
+<badge color="danger">Deadline today</badge> **1 January 2027, 11:59 PM IST**
+
+**Your main remaining task is the video.** Once that's ready, you can [submit your project](https://careers.filesure.in/project/send).
+
+No further coding is necessary.
+
+## You
+
+Give me a brief outline of what format to follow in the demonstartion
+
+### Thinking
+
+**Worked**
+
+## ChatGPT
+
+Follow this **5-minute demonstration format**. Keep these points beside you while recording, but explain everything naturally.
+
+| Time | Section | What to show |
+|---|---|---|
+| 0:00–0:25 | Introduction | What you built and the problem it solves. |
+| 0:25–1:30 | Live demonstration | Enter CINs and LLPINs. Show valid results, invalid results, error messages, filters and mobile layout. |
+| 1:30–2:30 | Architecture | Explain React, TypeScript, Tailwind and why you didn't need a backend. Trace one input through the validation engine to the result. |
+| 2:30–3:15 | Design decisions | Explain unknown codes, historical state codes, duplicate detection and pagination. |
+| 3:15–4:15 | AI steering and mistakes | Discuss the FLC confusion, how you cross-checked sources and how you discovered the Vitest vulnerabilities. |
+| 4:15–4:45 | Testing | Show 153 passing tests, successful production build and zero npm audit vulnerabilities. |
+| 4:45–5:00 | Conclusion | Show the GitHub repository and deployed website. |
+
+### Keep these tabs ready
+
+1. Live website
+2. VS Code — project folder
+3. Terminal — testing commands
+4. GitHub repository
+5. AI conversation
+
+**Most importantly:** Focus on why you made each decision, not just what features you built. FileSure gives the highest weight (35 marks) to AI steering.
+
+## You
+
+give sample inputs
+
+### Thinking
+
+**Worked**
+
+## ChatGPT
+
+Use this dataset during your video demonstration. It covers both normal and tricky cases.
+
+<card gap={2}>
+  <row>
+    **Demo inputs**
+    <spacer/>
+    <button size="sm" variant="outline" onClick={()=>GenUI.copy("L17110MH1973PLC019786\nU72200TZ1998PTC008392\nU29193MH1981FLC024364\nU74999LH2021GOI011282\nAAA-0001\nl17110mh1973plc019786\nU72900XX2020PTC123456\nU72900MH20A0PTC123456\nAAA1234\nX72900M120A0P1C12345X")}>Copy all</button>
+  </row>
+  ```text
+  L17110MH1973PLC019786
+  U72200TZ1998PTC008392
+  U29193MH1981FLC024364
+  U74999LH2021GOI011282
+  AAA-0001
+  l17110mh1973plc019786
+  U72900XX2020PTC123456
+  U72900MH20A0PTC123456
+  AAA1234
+  X72900M120A0P1C12345X
+  ```
+</card>
+
+### Expected results
+
+<card>
+  <grid columns={2}>
+    <grid-item>
+      <caption>Total</caption>
+      <title size="2xl">10</title>
+    </grid-item>
+    <grid-item>
+      <caption>Valid format</caption>
+      <title size="2xl" color="success">6</title>
+    </grid-item>
+    <grid-item>
+      <caption>Needs review</caption>
+      <title size="2xl" color="warning">1</title>
+    </grid-item>
+    <grid-item>
+      <caption>Invalid</caption>
+      <title size="2xl" color="danger">3</title>
+    </grid-item>
+  </grid>
+  <divider/>
+  **Duplicates:** 1
+</card>
+
+### What to highlight during the demo
+
+| Input | Feature demonstrated |
+|---|---|
+| First CIN | Listed public company |
+| `TZ` | Coimbatore jurisdiction |
+| `FLC` | Foreign subsidiary |
+| `LH` | Ladakh |
+| `AAA-0001` | LLP identification |
+| Lowercase CIN | Normalization and duplicate detection |
+| `XX` | Unknown state — needs review |
+| `20A0` | Invalid year |
+| `AAA1234` | Missing hyphen and suggested correction |
+| Last CIN | Multiple errors detected |
+
+This single dataset is sufficient to demonstrate almost all the important validation features.
+
+## You
+
+[https://www.loom.com/share/d4f4d93f6cde464385edd74f5d2b8b36](https://www.loom.com/share/d4f4d93f6cde464385edd74f5d2b8b36) i have recorded video using loom
+
+### Thinking
+
+**Worked**
+
+## ChatGPT
+
+Great — I'll check whether the Loom link opens for a reviewer, then confirm what's left before submission.
+
+### Thinking
+
+**⁨Ran⁩ ⁨⁨6⁩ commands⁩**
+
+### Thinking
+
+![6b34ab23-2b98-83ee-aeee-a70988bd277b_image_83f38fd9-98b2-454d-836b-639919ed2077.](files/6b34ab23-2b98-83ee-aeee-a70988bd277b_image_83f38fd9-98b2-454d-836b-639919ed2077..bin)
+
+### Thinking
+
+![6b34ab23-2b98-83ee-aeee-a70988bd277b_image_f96ef5a1-cfa7-42e5-b6f1-211096d7ec03.](files/6b34ab23-2b98-83ee-aeee-a70988bd277b_image_f96ef5a1-cfa7-42e5-b6f1-211096d7ec03..bin)
+
+### Thinking
+
+![6b34ab23-2b98-83ee-aeee-a70988bd277b_image_0a96c318-7773-4126-8757-9b85f67c0a14.](files/6b34ab23-2b98-83ee-aeee-a70988bd277b_image_0a96c318-7773-4126-8757-9b85f67c0a14..bin)
+
+### Thinking
+
+![6b34ab23-2b98-83ee-aeee-a70988bd277b_image_7bf5f5ec-865a-4982-aba8-b8895016eef8.](files/6b34ab23-2b98-83ee-aeee-a70988bd277b_image_7bf5f5ec-865a-4982-aba8-b8895016eef8..bin)
+
+## ChatGPT
+
+::browser-complete{title="Verified Loom video access"}
+
+### Thinking
+
+**Worked**
+
+### Worked for 58s
+
+*Worked for 58s*
+
+## ChatGPT
+
+Great, Atharva! I checked your Loom recording.
+
+- <badge color="success">Passed</badge> Accessible without signing in.
+- <badge color="success">Passed</badge> Displayed duration of 6:49 — within the 10-minute limit.
+- <badge color="success">Passed</badge> Screen sharing and camera visible.
+- <badge color="success">Passed</badge> Project demonstration, architecture and AI-assisted development covered in the available transcript and summary.
+
+I verified the opening section and accessibility, but haven't reviewed the entire recording.
+
+## Final submission checklist
+
+| Requirement | Status |
+|---|---|
+| Live website | ✅ Completed |
+| Public GitHub repository | ✅ Completed |
+| README | ✅ Completed |
+| AI chat Markdown | ✅ Completed |
+| ChatGPT share links | Confirm all are included |
+| Loom demonstration video | ✅ Completed |
+| Final submission | ⏳ Remaining |
+
+## Links to submit
+
+- [Live website](https://cin-llpin-checker-rust.vercel.app/)
+- [GitHub repository](https://github.com/AtharvaJadhav1/cin-llpin-checker)
+- [AI chat Markdown](https://github.com/AtharvaJadhav1/cin-llpin-checker/tree/main/ai-chats)
+- [Loom video](https://www.loom.com/share/d4f4d93f6cde464385edd74f5d2b8b36)
+- Your ChatGPT conversation share link(s).
+
+**You're ready to submit once you confirm the AI share links.**
+
+<button block onClick={()=>GenUI.openUrl("https://careers.filesure.in/project/send")}>Submit your FileSure project</button>
+
+**Deadline: Tonight, 11:59 PM IST.**
